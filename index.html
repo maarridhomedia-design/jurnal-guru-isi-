@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="id" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jurnal Guru MA Arridho</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <script src="/_sdk/data_sdk.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Source+Sans+Pro:wght@400;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .font-heading {
+        font-family: "Playfair Display", serif;
+      }
+      .font-body {
+        font-family: "Source Sans Pro", sans-serif;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-fade-in {
+        animation: fadeIn 0.4s ease-out forwards;
+      }
+      .card-shadow {
+        box-shadow: 0 4px 20px rgba(30, 58, 95, 0.15);
+      }
+      .bar {
+        background: linear-gradient(to top, #1e3a5f, #2d5a87);
+        border-radius: 4px 4px 0 0;
+        transition: all 0.3s ease;
+      }
+      .bar:hover {
+        opacity: 0.8;
+      }
+    </style>
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+  <body class="h-full font-body">
+    <div
+      id="app"
+      class="min-h-full w-full"
+      style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)"
+    >
+      <!-- Login Page -->
+      <div
+        id="login-page"
+        class="min-h-full w-full flex items-center justify-center p-4"
+      >
+        <div class="w-full max-w-md animate-fade-in">
+          <div class="text-center mb-8">
+            <div
+              class="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center"
+              style="
+                background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+              "
+            >
+              <svg
+                class="w-10 h-10 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewbox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                />
+              </svg>
+            </div>
+            <h1
+              id="school-title"
+              class="font-heading text-2xl font-bold"
+              style="color: #1e3a5f"
+            >
+              Madrasah Aliyah Arridho
+            </h1>
+            <p id="journal-subtitle" class="text-gray-600 mt-1">
+              Jurnal Mengajar Guru
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl card-shadow p-8">
+            <h2
+              class="font-heading text-xl font-semibold text-center mb-6"
+              style="color: #1e3a5f"
+            >
+              Login Guru
+            </h2>
+            <form id="login-form" class="space-y-5">
+              <div>
+                <label
+                  for="login-nama"
+                  class="block text-sm font-semibold text-gray-700 mb-2"
+                  >Nama Guru</label
+                >
+                <input
+                  type="text"
+                  id="login-nama"
+                  required
+                  class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-blue-500 focus:outline-none transition-colors"
+                  placeholder="Masukkan nama lengkap"
+                />
+              </div>
+              <div>
+                <label
+                  for="login-mapel"
+                  class="block text-sm font-semibold text-gray-700 mb-2"
+                  >Mata Pelajaran</label
+                >
+                <input
+                  type="text"
+                  id="login-mapel"
+                  required
+                  class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-blue-500 focus:outline-none transition-colors"
+                  placeholder="Masukkan mata pelajaran"
+                />
+              </div>
+              <div>
+                <label
+                  for="login-password"
+                  class="block text-sm font-semibold text-gray-700 mb-2"
+                  >Password</label
+                >
+                <input
+                  type="password"
+                  id="login-password"
+                  required
+                  class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-blue-500 focus:outline-none transition-colors"
+                  placeholder="Masukkan password"
+                />
+              </div>
+              <button
+                type="submit"
+                id="login-btn"
+                class="w-full py-3 rounded-lg text-white font-semibold transition-all duration-300 hover:shadow-lg transform hover:-translate-y-0.5"
+                style="
+                  background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+                "
+              >
+                Masuk
+              </button>
+            </form>
+            <p
+              id="login-error"
+              class="text-red-500 text-sm text-center mt-4 hidden"
+            ></p>
+          </div>
+        </div>
+      </div>
+      <!-- Dashboard Page -->
+      <div id="dashboard-page" class="min-h-full w-full hidden">
+        <!-- Header -->
+        <header
+          class="text-white py-6 px-4"
+          style="background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%)"
+        >
+          <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div>
+              <h1 id="dash-school-title" class="font-heading text-xl font-bold">
+                Madrasah Aliyah Arridho
+              </h1>
+              <p id="dash-journal-title" class="text-blue-200 text-sm">
+                Jurnal Mengajar Guru
+              </p>
+            </div>
+            <button
+              id="logout-btn"
+              class="px-4 py-2 rounded-lg bg-white/20 hover:bg-white/30 transition-colors flex items-center gap-2"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewbox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                />
+              </svg>
+              Logout
+            </button>
+          </div>
+        </header>
+        <!-- User Info -->
+        <div class="max-w-6xl mx-auto px-4 -mt-4">
+          <div
+            class="bg-white rounded-xl card-shadow p-4 flex items-center gap-4"
+          >
+            <div
+              class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg"
+              style="
+                background: linear-gradient(135deg, #d4a574 0%, #c4956a 100%);
+              "
+            >
+              <span id="user-initial">G</span>
+            </div>
+            <div>
+              <p id="user-name" class="font-semibold" style="color: #1e3a5f">
+                -
+              </p>
+              <p id="user-mapel" class="text-sm text-gray-500">-</p>
+            </div>
+          </div>
+        </div>
+        <!-- Journal Form -->
+        <div class="max-w-6xl mx-auto px-4 py-6">
+          <div class="bg-white rounded-xl card-shadow p-6 mb-6">
+            <h2
+              class="font-heading text-lg font-semibold mb-4"
+              style="color: #1e3a5f"
+            >
+              📝 Tambah Jurnal Baru
+            </h2>
+            <form id="journal-form" class="space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-2"
+                    >Nama Guru</label
+                  >
+                  <input
+                    type="text"
+                    id="form-nama"
+                    readonly
+                    class="w-full px-4 py-2 rounded-lg bg-gray-100 border border-gray-200 text-gray-600"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-2"
+                    >Mata Pelajaran</label
+                  >
+                  <input
+                    type="text"
+                    id="form-mapel"
+                    readonly
+                    class="w-full px-4 py-2 rounded-lg bg-gray-100 border border-gray-200 text-gray-600"
+                  />
+                </div>
+              </div>
+              <div>
+                <label
+                  for="form-tanggal"
+                  class="block text-sm font-semibold text-gray-700 mb-2"
+                  >Tanggal</label
+                >
+                <input
+                  type="date"
+                  id="form-tanggal"
+                  required
+                  class="w-full px-4 py-2 rounded-lg border-2 border-gray-200 focus:border-blue-500 focus:outline-none transition-colors"
+                />
+              </div>
+              <div>
+                <label
+                  for="form-subtema"
+                  class="block text-sm font-semibold text-gray-700 mb-2"
+                  >Sub Tema</label
+                >
+                <input
+                  type="text"
+                  id="form-subtema"
+                  required
+                  class="w-full px-4 py-2 rounded-lg border-2 border-gray-200 focus:border-blue-500 focus:outline-none transition-colors"
+                  placeholder="Masukkan sub tema pembelajaran"
+                />
+              </div>
+              <div>
+                <label
+                  for="form-keterangan"
+                  class="block text-sm font-semibold text-gray-700 mb-2"
+                  >Keterangan</label
+                >
+                <textarea
+                  id="form-keterangan"
+                  rows="3"
+                  required
+                  class="w-full px-4 py-2 rounded-lg border-2 border-gray-200 focus:border-blue-500 focus:outline-none transition-colors resize-none"
+                  placeholder="Masukkan keterangan kegiatan pembelajaran"
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                id="submit-btn"
+                class="w-full py-3 rounded-lg text-white font-semibold transition-all duration-300 hover:shadow-lg"
+                style="
+                  background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+                "
+              >
+                Simpan Jurnal
+              </button>
+            </form>
+            <p id="form-message" class="text-center mt-4 hidden"></p>
+          </div>
+          <!-- Navigation Tabs -->
+          <div class="bg-white rounded-xl card-shadow p-0 mb-6 overflow-hidden">
+            <div class="flex border-b border-gray-200">
+              <button
+                id="tab-journal"
+                class="flex-1 py-4 px-4 font-semibold text-center border-b-2 transition-colors"
+                style="border-bottom-color: #1e3a5f; color: #1e3a5f"
+              >
+                📋 Riwayat Jurnal
+              </button>
+              <button
+                id="tab-results"
+                class="flex-1 py-4 px-4 font-semibold text-center border-b-2 border-transparent text-gray-600 hover:text-gray-800 transition-colors"
+              >
+                📊 Laporan
+              </button>
+            </div>
+          </div>
+          <!-- Journal List -->
+          <div
+            id="journal-section"
+            class="bg-white rounded-xl card-shadow p-6 mb-6"
+          >
+            <h2
+              class="font-heading text-lg font-semibold mb-4"
+              style="color: #1e3a5f"
+            >
+              📋 Riwayat Jurnal
+            </h2>
+            <div id="journal-list" class="space-y-4">
+              <p class="text-gray-500 text-center py-8">
+                Belum ada jurnal yang tercatat
+              </p>
+            </div>
+            <p
+              id="limit-warning"
+              class="text-amber-600 text-sm text-center mt-4 hidden"
+            >
+              ⚠️ Batas maksimal 999 jurnal hampir tercapai
+            </p>
+          </div>
+          <!-- Results/Reports Section -->
+          <div id="results-section" class="hidden">
+            <!-- Summary Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+              <div class="bg-white rounded-xl card-shadow p-6">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-gray-600 text-sm mb-1">Total Jurnal</p>
+                    <p
+                      class="font-heading text-3xl font-bold"
+                      style="color: #1e3a5f"
+                      id="stat-total"
+                    >
+                      0
+                    </p>
+                  </div>
+                  <div
+                    class="w-12 h-12 rounded-full flex items-center justify-center text-2xl"
+                    style="background: rgba(30, 58, 95, 0.1)"
+                  >
+                    📝
+                  </div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl card-shadow p-6">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-gray-600 text-sm mb-1">Bulan Ini</p>
+                    <p
+                      class="font-heading text-3xl font-bold"
+                      style="color: #2d5a87"
+                      id="stat-month"
+                    >
+                      0
+                    </p>
+                  </div>
+                  <div
+                    class="w-12 h-12 rounded-full flex items-center justify-center text-2xl"
+                    style="background: rgba(45, 90, 135, 0.1)"
+                  >
+                    📅
+                  </div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl card-shadow p-6">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-gray-600 text-sm mb-1">Hari Ini</p>
+                    <p
+                      class="font-heading text-3xl font-bold"
+                      style="color: #d4a574"
+                      id="stat-today"
+                    >
+                      0
+                    </p>
+                  </div>
+                  <div
+                    class="w-12 h-12 rounded-full flex items-center justify-center text-2xl"
+                    style="background: rgba(212, 165, 116, 0.1)"
+                  >
+                    ⭐
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Detailed Reports -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+              <!-- Top Guru -->
+              <div class="bg-white rounded-xl card-shadow p-6">
+                <h3
+                  class="font-heading text-lg font-semibold mb-4"
+                  style="color: #1e3a5f"
+                >
+                  👨‍🏫 Guru Paling Aktif
+                </h3>
+                <div id="top-guru" class="space-y-3">
+                  <p class="text-gray-500 text-center py-6">Belum ada data</p>
+                </div>
+              </div>
+              <!-- Top Mata Pelajaran -->
+              <div class="bg-white rounded-xl card-shadow p-6">
+                <h3
+                  class="font-heading text-lg font-semibold mb-4"
+                  style="color: #1e3a5f"
+                >
+                  📚 Mata Pelajaran Terbanyak
+                </h3>
+                <div id="top-mapel" class="space-y-3">
+                  <p class="text-gray-500 text-center py-6">Belum ada data</p>
+                </div>
+              </div>
+            </div>
+            <!-- Monthly Chart -->
+            <div class="bg-white rounded-xl card-shadow p-6">
+              <h3
+                class="font-heading text-lg font-semibold mb-4"
+                style="color: #1e3a5f"
+              >
+                📈 Jurnal per Bulan
+              </h3>
+              <div
+                id="monthly-chart"
+                class="flex items-end justify-between gap-2 h-64"
+              >
+                <p class="text-gray-500 text-center w-full py-6">
+                  Belum ada data
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Default configuration
+      const defaultConfig = {
+        school_name: "Madrasah Aliyah Arridho",
+        journal_title: "Jurnal Mengajar Guru",
+        background_color: "#f8fafc",
+        primary_color: "#1e3a5f",
+        text_color: "#334155",
+        accent_color: "#d4a574",
+        surface_color: "#ffffff",
+      };
+
+      // State
+      let currentUser = null;
+      let journalData = [];
+      let isLoading = false;
+
+      // Simple password validation
+      const VALID_PASSWORD = "guru123";
+
+      // DOM Elements
+      const loginPage = document.getElementById("login-page");
+      const dashboardPage = document.getElementById("dashboard-page");
+      const loginForm = document.getElementById("login-form");
+      const journalForm = document.getElementById("journal-form");
+      const logoutBtn = document.getElementById("logout-btn");
+      const tabJournal = document.getElementById("tab-journal");
+      const tabResults = document.getElementById("tab-results");
+      const journalSection = document.getElementById("journal-section");
+      const resultsSection = document.getElementById("results-section");
+
+      // Data handler for SDK
+      const dataHandler = {
+        onDataChanged(data) {
+          journalData = data;
+          renderJournalList();
+          checkDataLimit();
+          updateReports();
+        },
+      };
+
+      // Initialize SDKs
+      async function initApp() {
+        if (window.elementSdk) {
+          window.elementSdk.init({
+            defaultConfig,
+            onConfigChange: async (config) => {
+              applyConfig(config);
+            },
+            mapToCapabilities: (config) => ({
+              recolorables: [
+                {
+                  get: () =>
+                    config.background_color || defaultConfig.background_color,
+                  set: (value) =>
+                    window.elementSdk.setConfig({ background_color: value }),
+                },
+                {
+                  get: () =>
+                    config.surface_color || defaultConfig.surface_color,
+                  set: (value) =>
+                    window.elementSdk.setConfig({ surface_color: value }),
+                },
+                {
+                  get: () => config.text_color || defaultConfig.text_color,
+                  set: (value) =>
+                    window.elementSdk.setConfig({ text_color: value }),
+                },
+                {
+                  get: () =>
+                    config.primary_color || defaultConfig.primary_color,
+                  set: (value) =>
+                    window.elementSdk.setConfig({ primary_color: value }),
+                },
+                {
+                  get: () => config.accent_color || defaultConfig.accent_color,
+                  set: (value) =>
+                    window.elementSdk.setConfig({ accent_color: value }),
+                },
+              ],
+              borderables: [],
+              fontEditable: undefined,
+              fontSizeable: undefined,
+            }),
+            mapToEditPanelValues: (config) =>
+              new Map([
+                [
+                  "school_name",
+                  config.school_name || defaultConfig.school_name,
+                ],
+                [
+                  "journal_title",
+                  config.journal_title || defaultConfig.journal_title,
+                ],
+              ]),
+          });
+        }
+
+        if (window.dataSdk) {
+          const result = await window.dataSdk.init(dataHandler);
+          if (!result.isOk) {
+            console.error("Failed to initialize data SDK:", result.error);
+          }
+        }
+
+        document.getElementById("form-tanggal").value = new Date()
+          .toISOString()
+          .split("T")[0];
+      }
+
+      // Apply configuration to UI
+      function applyConfig(config) {
+        const schoolName = config.school_name || defaultConfig.school_name;
+        const journalTitle =
+          config.journal_title || defaultConfig.journal_title;
+        const bgColor =
+          config.background_color || defaultConfig.background_color;
+        const primaryColor =
+          config.primary_color || defaultConfig.primary_color;
+        const accentColor = config.accent_color || defaultConfig.accent_color;
+        const surfaceColor =
+          config.surface_color || defaultConfig.surface_color;
+
+        document.getElementById("school-title").textContent = schoolName;
+        document.getElementById("journal-subtitle").textContent = journalTitle;
+        document.getElementById("dash-school-title").textContent = schoolName;
+        document.getElementById("dash-journal-title").textContent =
+          journalTitle;
+
+        document.getElementById("app").style.background =
+          `linear-gradient(135deg, ${bgColor} 0%, ${adjustColor(bgColor, -10)} 100%)`;
+        document.getElementById("school-title").style.color = primaryColor;
+
+        document.querySelectorAll(".bg-white").forEach((el) => {
+          el.style.backgroundColor = surfaceColor;
+        });
+
+        const userInitialEl =
+          document.getElementById("user-initial").parentElement;
+        if (userInitialEl) {
+          userInitialEl.style.background = `linear-gradient(135deg, ${accentColor} 0%, ${adjustColor(accentColor, -10)} 100%)`;
+        }
+      }
+
+      function adjustColor(hex, percent) {
+        const num = parseInt(hex.replace("#", ""), 16);
+        const amt = Math.round(2.55 * percent);
+        const R = (num >> 16) + amt;
+        const G = ((num >> 8) & 0x00ff) + amt;
+        const B = (num & 0x0000ff) + amt;
+        return (
+          "#" +
+          (
+            0x1000000 +
+            (R < 255 ? (R < 1 ? 0 : R) : 255) * 0x10000 +
+            (G < 255 ? (G < 1 ? 0 : G) : 255) * 0x100 +
+            (B < 255 ? (B < 1 ? 0 : B) : 255)
+          )
+            .toString(16)
+            .slice(1)
+        );
+      }
+
+      // Tab switching
+      tabJournal.addEventListener("click", () => {
+        journalSection.classList.remove("hidden");
+        resultsSection.classList.add("hidden");
+        tabJournal.style.color = "#1e3a5f";
+        tabJournal.style.borderBottomColor = "#1e3a5f";
+        tabResults.style.color = "#9ca3af";
+        tabResults.style.borderBottomColor = "transparent";
+      });
+
+      tabResults.addEventListener("click", () => {
+        journalSection.classList.add("hidden");
+        resultsSection.classList.remove("hidden");
+        tabJournal.style.color = "#9ca3af";
+        tabJournal.style.borderBottomColor = "transparent";
+        tabResults.style.color = "#1e3a5f";
+        tabResults.style.borderBottomColor = "#1e3a5f";
+      });
+
+      // Login handler
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const nama = document.getElementById("login-nama").value.trim();
+        const mapel = document.getElementById("login-mapel").value.trim();
+        const password = document.getElementById("login-password").value;
+
+        const errorEl = document.getElementById("login-error");
+
+        if (password !== VALID_PASSWORD) {
+          errorEl.textContent = "Password salah! Gunakan: guru123";
+          errorEl.classList.remove("hidden");
+          return;
+        }
+
+        errorEl.classList.add("hidden");
+
+        currentUser = { nama, mapel };
+
+        document.getElementById("user-initial").textContent = nama
+          .charAt(0)
+          .toUpperCase();
+        document.getElementById("user-name").textContent = nama;
+        document.getElementById("user-mapel").textContent = mapel;
+        document.getElementById("form-nama").value = nama;
+        document.getElementById("form-mapel").value = mapel;
+
+        loginPage.classList.add("hidden");
+        dashboardPage.classList.remove("hidden");
+        dashboardPage.classList.add("animate-fade-in");
+
+        renderJournalList();
+        updateReports();
+      });
+
+      // Logout handler
+      logoutBtn.addEventListener("click", () => {
+        currentUser = null;
+
+        loginForm.reset();
+        journalForm.reset();
+        document.getElementById("form-tanggal").value = new Date()
+          .toISOString()
+          .split("T")[0];
+
+        dashboardPage.classList.add("hidden");
+        loginPage.classList.remove("hidden");
+      });
+
+      // Journal form handler
+      journalForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        if (isLoading || journalData.length >= 999) {
+          if (journalData.length >= 999) {
+            showMessage("Batas maksimal 999 jurnal telah tercapai!", "error");
+          }
+          return;
+        }
+
+        isLoading = true;
+        const submitBtn = document.getElementById("submit-btn");
+        submitBtn.textContent = "Menyimpan...";
+        submitBtn.disabled = true;
+
+        const journalEntry = {
+          nama_guru: document.getElementById("form-nama").value,
+          mata_pelajaran: document.getElementById("form-mapel").value,
+          tanggal: document.getElementById("form-tanggal").value,
+          sub_tema: document.getElementById("form-subtema").value,
+          keterangan: document.getElementById("form-keterangan").value,
+          created_at: new Date().toISOString(),
+        };
+
+        if (window.dataSdk) {
+          const result = await window.dataSdk.create(journalEntry);
+
+          if (result.isOk) {
+            showMessage(
+              "Jurnal berhasil disimpan ke Canva Sheet! ✅",
+              "success",
+            );
+            document.getElementById("form-subtema").value = "";
+            document.getElementById("form-keterangan").value = "";
+            document.getElementById("form-tanggal").value = new Date()
+              .toISOString()
+              .split("T")[0];
+          } else {
+            showMessage(
+              "Gagal menyimpan jurnal: " +
+                (result.error?.message || "Error tidak diketahui"),
+              "error",
+            );
+          }
+        } else {
+          showMessage("Data SDK tidak tersedia", "error");
+        }
+
+        submitBtn.textContent = "Simpan Jurnal";
+        submitBtn.disabled = false;
+        isLoading = false;
+      });
+
+      // Show message
+      function showMessage(text, type) {
+        const msgEl = document.getElementById("form-message");
+        msgEl.textContent = text;
+        msgEl.className = `text-center mt-4 ${type === "success" ? "text-green-600" : "text-red-500"}`;
+        msgEl.classList.remove("hidden");
+
+        setTimeout(() => {
+          msgEl.classList.add("hidden");
+        }, 3000);
+      }
+
+      // Render journal list
+      function renderJournalList() {
+        const listEl = document.getElementById("journal-list");
+
+        const userJournals = currentUser
+          ? journalData.filter(
+              (j) =>
+                j.nama_guru === currentUser.nama &&
+                j.mata_pelajaran === currentUser.mapel,
+            )
+          : [];
+
+        if (userJournals.length === 0) {
+          listEl.innerHTML =
+            '<p class="text-gray-500 text-center py-8">Belum ada jurnal yang tercatat</p>';
+          return;
+        }
+
+        const sorted = [...userJournals].sort(
+          (a, b) => new Date(b.created_at) - new Date(a.created_at),
+        );
+
+        listEl.innerHTML = sorted
+          .map(
+            (journal, index) => `
+        <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow" style="animation-delay: ${index * 0.05}s">
+          <div class="flex justify-between items-start mb-3">
+            <div class="flex-1">
+              <p class="font-semibold" style="color: #1e3a5f;">${escapeHtml(journal.sub_tema)}</p>
+              <p class="text-sm text-gray-500">${formatDate(journal.tanggal)}</p>
+            </div>
+          </div>
+          <p class="text-gray-600 text-sm mb-3">${escapeHtml(journal.keterangan)}</p>
+          <div class="flex gap-4 text-xs text-gray-500">
+            <span>👤 ${escapeHtml(journal.nama_guru)}</span>
+            <span>📚 ${escapeHtml(journal.mata_pelajaran)}</span>
+          </div>
+          <button onclick="deleteJournal('${journal.__backendId}')" 
+            class="mt-3 text-red-500 text-sm hover:text-red-700 transition-colors">
+            🗑️ Hapus
+          </button>
+        </div>
+      `,
+          )
+          .join("");
+      }
+
+      // Delete journal
+      let deleteConfirmId = null;
+
+      async function deleteJournal(backendId) {
+        const journal = journalData.find((j) => j.__backendId === backendId);
+        if (!journal) return;
+
+        if (deleteConfirmId !== backendId) {
+          deleteConfirmId = backendId;
+          const btn = document.querySelector(
+            `button[onclick="deleteJournal('${backendId}')"]`,
+          );
+          if (btn) {
+            btn.textContent = "⚠️ Klik lagi untuk hapus";
+            btn.classList.add("text-amber-600");
+            setTimeout(() => {
+              deleteConfirmId = null;
+              btn.textContent = "🗑️ Hapus";
+              btn.classList.remove("text-amber-600");
+            }, 3000);
+          }
+          return;
+        }
+
+        if (window.dataSdk) {
+          const result = await window.dataSdk.delete(journal);
+          if (!result.isOk) {
+            showMessage("Gagal menghapus jurnal.", "error");
+          }
+        }
+        deleteConfirmId = null;
+      }
+
+      // Update Reports
+      function updateReports() {
+        const userJournals = currentUser
+          ? journalData.filter(
+              (j) =>
+                j.nama_guru === currentUser.nama &&
+                j.mata_pelajaran === currentUser.mapel,
+            )
+          : [];
+
+        // Statistics
+        const today = new Date().toISOString().split("T")[0];
+        const thisMonth = new Date().toISOString().substring(0, 7);
+
+        const todayCount = userJournals.filter(
+          (j) => j.tanggal === today,
+        ).length;
+        const monthCount = userJournals.filter(
+          (j) => j.tanggal.substring(0, 7) === thisMonth,
+        ).length;
+
+        document.getElementById("stat-total").textContent = userJournals.length;
+        document.getElementById("stat-month").textContent = monthCount;
+        document.getElementById("stat-today").textContent = todayCount;
+
+        // Top Guru
+        const guruCount = {};
+        journalData.forEach((j) => {
+          guruCount[j.nama_guru] = (guruCount[j.nama_guru] || 0) + 1;
+        });
+
+        const topGuru = Object.entries(guruCount)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 5);
+
+        const topGuruEl = document.getElementById("top-guru");
+        if (topGuru.length === 0) {
+          topGuruEl.innerHTML =
+            '<p class="text-gray-500 text-center py-6">Belum ada data</p>';
+        } else {
+          topGuruEl.innerHTML = topGuru
+            .map(
+              ([guru, count]) => `
+          <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+            <span class="font-medium">${escapeHtml(guru)}</span>
+            <span class="px-3 py-1 rounded-full text-white text-sm" style="background: #1e3a5f;">${count}</span>
+          </div>
+        `,
+            )
+            .join("");
+        }
+
+        // Top Mata Pelajaran
+        const mapelCount = {};
+        journalData.forEach((j) => {
+          mapelCount[j.mata_pelajaran] =
+            (mapelCount[j.mata_pelajaran] || 0) + 1;
+        });
+
+        const topMapel = Object.entries(mapelCount)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 5);
+
+        const topMapelEl = document.getElementById("top-mapel");
+        if (topMapel.length === 0) {
+          topMapelEl.innerHTML =
+            '<p class="text-gray-500 text-center py-6">Belum ada data</p>';
+        } else {
+          topMapelEl.innerHTML = topMapel
+            .map(
+              ([mapel, count]) => `
+          <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+            <span class="font-medium">${escapeHtml(mapel)}</span>
+            <span class="px-3 py-1 rounded-full text-white text-sm" style="background: #2d5a87;">${count}</span>
+          </div>
+        `,
+            )
+            .join("");
+        }
+
+        // Monthly Chart
+        const monthlyData = {};
+        userJournals.forEach((j) => {
+          const month = j.tanggal.substring(0, 7);
+          monthlyData[month] = (monthlyData[month] || 0) + 1;
+        });
+
+        const months = Object.keys(monthlyData).sort().slice(-6);
+        const maxCount = Math.max(...Object.values(monthlyData), 1);
+
+        const chartEl = document.getElementById("monthly-chart");
+        if (months.length === 0) {
+          chartEl.innerHTML =
+            '<p class="text-gray-500 text-center w-full py-6">Belum ada data</p>';
+        } else {
+          chartEl.innerHTML = months
+            .map((month) => {
+              const count = monthlyData[month];
+              const height = (count / maxCount) * 100;
+              return `
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <div class="bar w-full" style="height: ${height}%; min-height: 20px; background: linear-gradient(to top, #1e3a5f, #2d5a87);" title="${count} jurnal"></div>
+              <span class="text-xs text-gray-600">${month}</span>
+            </div>
+          `;
+            })
+            .join("");
+        }
+      }
+
+      // Check data limit
+      function checkDataLimit() {
+        const warningEl = document.getElementById("limit-warning");
+        if (journalData.length >= 900) {
+          warningEl.classList.remove("hidden");
+        } else {
+          warningEl.classList.add("hidden");
+        }
+      }
+
+      // Format date
+      function formatDate(dateStr) {
+        const options = {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        };
+        return new Date(dateStr).toLocaleDateString("id-ID", options);
+      }
+
+      // Escape HTML
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text || "";
+        return div.innerHTML;
+      }
+
+      // Initialize app
+      initApp();
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9cda543b76e7c0de',t:'MTc3MTA0ODY1Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
